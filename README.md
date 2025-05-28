@@ -1,4 +1,4 @@
-## How to rename OpenCore on startup without changing the hard drive name
+### How to rename OpenCore on startup without changing the hard drive name
 
 The method of pondering assigning a name to the hard drives where we have our system installed without having to rename our hard drive, is a simple method that allows us to put the name of the mounted system "macOS Sequoia or macOS Sequoia beta"
 
