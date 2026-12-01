@@ -1,40 +1,66 @@
-# How to rename OpenCore on startup without changing the hard drive name
 
-The method of pondering assigning a name to the hard drives where we have our system installed without having to rename our hard drive, is a simple method that allows us to put the name of the mounted system "macOS Sequoia or macOS Sequoia beta"
+# How to Rename OpenCore Boot Entries Without Changing Your Drive Name
 
-The method described has been documented by InsaleyMac and in order to use it we must do it in an administrator user for each hard drive where we have our Mac system.
+This guide explains how to customize the name of your macOS installation in the OpenCore boot picker (for example, displaying *"macOS Sequoia"* or *"macOS Sequoia Beta"*) without actually renaming your physical hard drive or volume.
 
-First part we need to know UUDI of the hard drive where we have assigned the place where we are going to create the hidden file ".disk_label.contentDetails" with the name macOS Sequoia or the one we have in our system
+> **Credits:** Method originally documented by the [InsanelyMac](https://insanelymac.com) community.
 
-## diskutil info / | grep "APFS Volume Group"
+---
 
-Once we get the UUID value, we will copy it and add it to the CD to be able to enter the mentioned directory.
+## Prerequisites
+* You must be logged into an **Administrator** account on the macOS volume you want to rename.
+* Repeat this process for each macOS installation/drive you wish to customize.
 
-## cd /System/Volumes/Preboot/YOUR-UUID/System/Library/CoreServices/ 
+---
 
-Then, depending on the system mounted, we must change the name, be careful to change it from "" since if the name is changed, the model can be changed from ""
+## Step-by-Step Instructions
 
-## sudo bless --folder . --label "macOS Sequoia"  
+### 1. Find your Volume Group UUID
+Open the **Terminal** app and run the following command to get the UUID of your current startup disk:
 
-It will ask us for the administrator password to be able to apply the terminal command
+```bash
+diskutil info / | grep "APFS Volume Group"
+```
 
-## printf "macOS Sequoia" | sudo tee .disk_label.contentDetails; echo
+Copy the **UUID** string shown in the output (it looks something like `XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX`).
 
-With this command the name we have given or assigned appears
+### 2. Navigate to the Preboot CoreServices directory
+Use the `cd` command to enter the Preboot folder using the UUID you just copied (replace `YOUR-UUID` with your actual UUID):
 
-## sudo chgrp wheel .disk*
+```bash
+cd /System/Volumes/Preboot/YOUR-UUID/System/Library/CoreServices/
+```
 
-With this last command we will finish and we will be able to restart the system and if everything was done correctly we will have assigned the new name of our boot in opecore
+### 3. Set the custom boot label
+Run the `bless` command with your desired label name inside the quotation marks. You will be prompted to enter your administrator password:
 
-The place where this hidden file is located and we can see it with some program or some terminal command
+```bash
+sudo bless --folder . --label "macOS Sequoia"
+```
 
-## Preboot/YOUR-ID/System/Library/CoreServices
+### 4. Create the `.disk_label.contentDetails` file
+To ensure OpenCore reads and displays the custom name properly, write the exact same name into the hidden `.disk_label.contentDetails` file:
 
-.disk_label.contentDetails
+```bash
+printf "macOS Sequoia" | sudo tee .disk_label.contentDetails; echo
+```
 
-I hope that this topic in some cases can help us rename the OpenCore boot to our liking.
+### 5. Fix file permissions
+Update the group ownership of the newly created label files so the system can read them on boot:
 
+```bash
+sudo chgrp wheel .disk*
+```
 
+### 6. Reboot
+Restart your computer. Your custom name should now appear in the OpenCore boot menu!
 
+---
 
+## Troubleshooting & File Location
 
+If you need to verify or manually inspect the generated file later, it is located at:
+```text
+/System/Volumes/Preboot/YOUR-UUID/System/Library/CoreServices/.disk_label.contentDetails
+```
+*(Note: Because the filename starts with a dot `.`, it is hidden by default in Finder. Press `Cmd + Shift + .` in Finder to toggle hidden files.)*
