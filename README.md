@@ -1,8 +1,10 @@
 # How to Rename OpenCore Boot Entries Without Changing Your Drive Name
 
-This guide explains how to customize the name of your macOS installation in the OpenCore boot picker (for example, displaying *"macOS Sequoia"* or *"macOS Sequoia Beta"*) without actually renaming your physical hard drive or volume.
+> **Original work and credits**
+>
+> The **[InsanelyMac community](https://insanelymac.com)** originally documented this labeling technique. **Acidanthera** maintains [OpenCore](https://github.com/acidanthera/OpenCorePkg).
 
-> **Credits:** Method originally documented by the [InsanelyMac](https://insanelymac.com) community.
+This guide explains how to customize the name of your macOS installation in the OpenCore boot picker (for example, displaying *"macOS Sequoia"* or *"macOS Sequoia Beta"*) without actually renaming your physical hard drive or volume.
 
 ---
 
