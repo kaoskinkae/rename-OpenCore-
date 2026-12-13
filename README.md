@@ -67,3 +67,5 @@ If you need to verify or manually inspect the generated file later, it is locate
 /System/Volumes/Preboot/YOUR-UUID/System/Library/CoreServices/.disk_label.contentDetails
 ```
 *(Note: Because the filename starts with a dot `.`, it is hidden by default in Finder. Press `Cmd + Shift + .` in Finder to toggle hidden files.)*
+
+[![GitHub · kaoskinkae | YouTube · Hackintosh España — More than a club...](https://raw.githubusercontent.com/kaoskinkae/kaoskinkae/main/assets/signature.svg)](https://www.youtube.com/channel/UC9ZWGmlQehkUruNIhNRYwBw)
