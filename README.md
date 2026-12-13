@@ -1,4 +1,3 @@
-
 # How to Rename OpenCore Boot Entries Without Changing Your Drive Name
 
 This guide explains how to customize the name of your macOS installation in the OpenCore boot picker (for example, displaying *"macOS Sequoia"* or *"macOS Sequoia Beta"*) without actually renaming your physical hard drive or volume.
@@ -31,6 +30,8 @@ Use the `cd` command to enter the Preboot folder using the UUID you just copied 
 cd /System/Volumes/Preboot/YOUR-UUID/System/Library/CoreServices/
 ```
 
+Run `pwd` and check the full path before continuing. Stop if the directory change failed or the UUID differs. Back up existing `.disk_label*` files outside Preboot so you can restore the previous label.
+
 ### 3. Set the custom boot label
 Run the `bless` command with your desired label name inside the quotation marks. You will be prompted to enter your administrator password:
 
@@ -42,14 +43,14 @@ sudo bless --folder . --label "macOS Sequoia"
 To ensure OpenCore reads and displays the custom name properly, write the exact same name into the hidden `.disk_label.contentDetails` file:
 
 ```bash
-printf "macOS Sequoia" | sudo tee .disk_label.contentDetails; echo
+printf '%s' 'macOS Sequoia' | sudo tee .disk_label.contentDetails; echo
 ```
 
 ### 5. Fix file permissions
 Update the group ownership of the newly created label files so the system can read them on boot:
 
 ```bash
-sudo chgrp wheel .disk*
+sudo chgrp wheel .disk_label.contentDetails
 ```
 
 ### 6. Reboot
