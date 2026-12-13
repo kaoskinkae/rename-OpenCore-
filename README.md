@@ -4,6 +4,8 @@
 >
 > The **[InsanelyMac community](https://insanelymac.com)** originally documented this labeling technique. **Acidanthera** maintains [OpenCore](https://github.com/acidanthera/OpenCorePkg).
 
+[![focus · APFS](https://img.shields.io/badge/focus-APFS-166b72?style=flat)](https://github.com/kaoskinkae/rename-OpenCore-#readme)
+
 This guide explains how to customize the name of your macOS installation in the OpenCore boot picker (for example, displaying *"macOS Sequoia"* or *"macOS Sequoia Beta"*) without actually renaming your physical hard drive or volume.
 
 ---
