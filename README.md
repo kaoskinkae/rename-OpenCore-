@@ -2,7 +2,7 @@
 
 > **Original work and credits**
 >
-> The **[InsanelyMac community](https://insanelymac.com)** originally documented this labeling technique. **Acidanthera** maintains [OpenCore](https://github.com/acidanthera/OpenCorePkg).
+> The **[InsanelyMac community](https://www.insanelymac.com/forum/)** originally documented this labeling technique. **Acidanthera** maintains [OpenCore](https://github.com/acidanthera/OpenCorePkg).
 
 [![focus · APFS](https://img.shields.io/badge/focus-APFS-166b72?style=flat)](https://github.com/kaoskinkae/rename-OpenCore-#readme)
 
